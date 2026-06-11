@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김승민 포트폴리오</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* [CSS 스타일 정의] */
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --accent-color: #3b82f6;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --card-hover-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        /* 다크모드 스타일 */
+        body.dark-mode {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --accent-color: #60a5fa;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            line-height: 1.7;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 상단 네비게이션 헤더 */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+        body.dark-mode header {
+            background-color: rgba(15, 23, 42, 0.8);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+        .theme-toggle-btn {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .theme-toggle-btn:hover {
+            border-color: var(--accent-color);
+        }
+
+        /* 메인 콘텐츠 영역 조정 */
+        main {
+            margin-top: 40px;
+        }
+
+        section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--card-shadow);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-divider {
+            border: none;
+            height: 1px;
+            background-color: var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        /* 1. 히어로 섹션 */
+        .hero-section {
+            text-align: center;
+            padding: 60px 40px;
+        }
+        .profile-wrapper {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+        }
+        .profile-icon {
+            font-size: 2.8rem;
+            color: #ffffff;
+        }
+        .hero-section h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.05em;
+        }
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+        }
+        .welcome-msg {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 2. 자기소개 섹션 */
+        .bio-text {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        /* 3. 기술 스택 섹션 */
+        .skills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .skill-item {
+            width: 100%;
+        }
+        .skill-meta {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        .progress-container {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            height: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, var(--accent-color), #8b5cf6);
+            height: 100%;
+            border-radius: 8px;
+            width: 0; /* JS로 애니메이션 처리 예정 */
+            transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        /* 4. 프로젝트 섹션 (2x2 그리드 및 반응형 호버 효과) */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .project-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--card-hover-shadow);
+        }
+        .card-visual {
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        /* 시연 때 시각 효과를 극대화할 세련된 그라데이션 컬러 배경 조합 */
+        .vis-1 { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+        .vis-2 { background: linear-gradient(135deg, #4c1d95, #8b5cf6); }
+        .vis-3 { background: linear-gradient(135deg, #064e3b, #10b981); }
+        .vis-4 { background: linear-gradient(135deg, #111827, #374151); }
+        
+        .vis-icon {
+            font-size: 2.2rem;
+            opacity: 0.9;
+        }
+        .card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .card-body h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .card-body p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background-color: var(--bg-primary);
+            transition: background-color 0.2s;
+        }
+        .link-button:hover {
+            background-color: var(--border-color);
+            color: var(--accent-color);
+        }
+
+        /* 하단 푸터 */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            margin-top: 60px;
+            text-align: center;
+            position: relative;
+        }
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 16px;
+        }
+        .social-item {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .social-item:hover {
+            color: var(--accent-color);
+        }
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .scroll-top-btn {
+            position: absolute;
+            right: 24px;
+            top: 35px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--card-shadow);
+        }
+        .scroll-top-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* 스마트폰 화면 최적화 반응형 (미디어 쿼리) */
+        @media (max-width: 768px) {
+            section { padding: 24px; }
+            .project-grid { grid-template-columns: 1fr; }
+            .hero-section { padding: 40px 16px; }
+            .hero-section h1 { font-size: 1.9rem; }
+            .footer-socials { gap: 16px; flex-wrap: wrap; }
+            .scroll-top-btn { right: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">SM.KIM Portfolio</div>
+            <button id="theme-toggle-btn" class="theme-toggle-btn">
+                <i class="fas fa-moon"></i> <span>다크모드</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <div class="profile-wrapper">
+                <i class="fas fa-code profile-icon"></i>
+            </div>
+            <h1>김승민</h1>
+            <p class="job-title">데이터 분석가 & 개발자</p>
+            <p class="welcome-msg">포트폴리오에 오신 것을 환영합니다. 탄탄한 웹 프론트엔드 역량과 데이터 분석 백그라운드를 조합하여 가치 있는 솔루션을 도출합니다.</p>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-user-circle"></i> 자기소개</h2>
+            <div class="section-divider"></div>
+            <p class="bio-text">
+                저는 데이터를 실행 가능한 인사이트로 전환하는 것에 열정을 가진 학생 개발자이자 데이터 분석가입니다. 
+                웹 개발과 데이터 분석에 대한 탄탄한 기초를 바탕으로 실제 문제를 해결하는 프로젝트를 만드는 것을 즐깁니다. 
+                항상 새로운 오픈소스 기술을 빠르게 습득하고 팀 프로젝트에 의미 있는 기여를 하고자 노력하고 있습니다.
+            </p>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-laptop-code"></i> 기술 스택</h2>
+            <div class="section-divider"></div>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-meta"><span>HTML5</span><span>85%</span></div>
+                    <div class="progress-container"><div class="progress-fill" data-width="85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-meta"><span>CSS3 / Responsive Design</span><span>80%</span></div>
+                    <div class="progress-container"><div class="progress-fill" data-width="80%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-meta"><span>JavaScript (Vanilla)</span><span>75%</span></div>
+                    <div class="progress-container"><div class="progress-fill" data-width="75%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-meta"><span>Python / Data Analysis</span><span>70%</span></div>
+                    <div class="progress-container"><div class="progress-fill" data-width="70%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-folder-open"></i> 프로젝트 목록</h2>
+            <div class="section-divider"></div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="card-visual vis-1">
+                        <i class="fas fa-chart-pie vis-icon"></i>
+                        <span>Dashboard System</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>데이터 시각화 대시보드</h3>
+                        <p>Python과 D3.js 프레임워크를 연동하여 대용량 정형 데이터셋 분석 및 실시간 인터랙티브 UI 대시보드 구축</p>
+                        <a href="https://github.com" target="_blank" class="link-button"><i class="fab fa-github"></i> GitHub에서 보기</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="card-visual vis-2">
+                        <i class="fas fa-globe vis-icon"></i>
+                        <span>Web Portfolio</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>포트폴리오 웹사이트</h3>
+                        <p>Figma 프로토타이핑을 거쳐 시맨틱 태그 구조 설계 및 반응형 그리드 레이아웃을 전면 적용한 개인 포트폴리오 웹 인프라</p>
+                        <a href="https://github.com" target="_blank" class="link-button"><i class="fab fa-github"></i> GitHub에서 보기</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="card-visual vis-3">
+                        <i class="fas fa-tasks vis-icon"></i>
+                        <span>Productivity App</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>업무 관리 앱</h3>
+                        <p>사용자 생산성 향상 및 개인 태스크 추적 관리를 목표로 설계된 비동기 통신 제어 풀스택 웹 애플리케이션</p>
+                        <a href="https://github.com" target="_blank" class="link-button"><i class="fab fa-github"></i> GitHub에서 보기</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="card-visual vis-4">
+                        <i class="fas fa-brain vis-icon"></i>
+                        <span>ML Prediction Model</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>머신러닝 모델</h3>
+                        <p>시계열 데이터 알고리즘 및 선형 회귀 분석 기법을 커스텀 활용하여 마켓 트렌드를 추적 및 예측하는 지능형 모델 정립</p>
+                        <a href="https://github.com" target="_blank" class="link-button"><i class="fab fa-github"></i> GitHub에서 보기</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <div class="footer-socials">
+            <a href="mailto:example@email.com" class="social-item"><i class="fas fa-envelope"></i> 이메일</a>
+            <a href="https://github.com" target="_blank" class="social-item"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://linkedin.com" target="_blank" class="social-item"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        </div>
+        <p class="copyright">&copy; 2026 Kim Seungmin. All rights reserved.</p>
+        <button id="scroll-top-btn" class="scroll-top-btn"><i class="fas fa-chevron-up"></i></button>
+    </footer>
+
+    <script>
+        // [JavaScript 동적 제어 스크립트]
+        
+        // 1. 다크모드/라이트모드 실시간 토글 제어 인터랙션
+        const toggleBtn = document.getElementById('theme-toggle-btn');
+        const toggleIcon = toggleBtn.querySelector('i');
+        const toggleText = toggleBtn.querySelector('span');
+
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                toggleIcon.className = 'fas fa-sun';
+                toggleText.textContent = '라이트모드';
+            } else {
+                toggleIcon.className = 'fas fa-moon';
+                toggleText.textContent = '다크모드';
+            }
+        });
+
+        // 2. 상단 부드러운 스크롤 이동(Scroll-to-Top) 제어
+        const scrollTopBtn = document.getElementById('scroll-top-btn');
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 3. 로드 완료 시 스킬 게이지 바 부드럽게 차오르는 애니메이션 실행
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const progressFills = document.querySelectorAll('.progress-fill');
+                progressFills.forEach(fill => {
+                    const targetWidth = fill.getAttribute('data-width');
+                    fill.style.width = targetWidth;
+                });
+            }, 200);
+        });
+    </script>
+</body>
+</html>
